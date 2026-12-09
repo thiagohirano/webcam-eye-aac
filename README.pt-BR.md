@@ -38,6 +38,14 @@ O **Olhar AAC** é uma ferramenta assistiva de comunicação (CAA / AAC) de cód
 
 ---
 
+## Status das plataformas (Omarchy / Linux, macOS e Windows)
+
+O Olhar AAC foi **desenvolvido, testado e usado em ambiente real no Linux ([Omarchy](https://omarchy.org/) / Arch Linux + Hyprland)**, rodando em uma máquina dedicada totalmente configurada em torno desta aplicação.
+
+Depois, o código foi **portado para macOS e Windows** (com testes automatizados de CI passando nas três plataformas), mas macOS e Windows tiveram muito menos uso real no dia a dia do que o Omarchy. Pequenos ajustes específicos de cada sistema (permissões de câmera, roteamento de áudio, tela cheia ou energia) ainda podem ser necessários — relatos de problemas e pull requests de quem usar no macOS, Windows ou outras distribuições Linux são muito bem-vindos!
+
+---
+
 ## Instalação rápida (Linux, macOS e Windows)
 
 ### Pré-requisitos

@@ -38,6 +38,14 @@ Set the language to English (en_US) [or change to pt_BR / es_ES], check Python 3
 
 ---
 
+## Platform status (Omarchy / Linux, macOS, Windows)
+
+Olhar AAC was **developed, tested, and used in real bedside conditions on Linux ([Omarchy](https://omarchy.org/) / Arch Linux + Hyprland)**, running on a dedicated machine fully configured around this application.
+
+The codebase was then **ported to macOS and Windows** (with automated CI tests passing on all three platforms), but macOS and Windows have had much less real-world testing than Omarchy. Minor OS-specific adjustments (such as camera permissions, audio routing, fullscreen, or power management) may still be needed — issues and pull requests from macOS, Windows, and other Linux distributions are very welcome!
+
+---
+
 ## Quick install (Linux, macOS, Windows)
 
 ### Prerequisites
