@@ -19,13 +19,15 @@ from app.tts_engine import TTSEngine
 class TestI18nSystem(unittest.TestCase):
     def test_all_builtin_locales_satisfy_schema_and_key_parity(self) -> None:
         mgr = LocaleManager()
+        self.assertEqual(mgr.code, "en_US")
         langs = mgr.available_languages()
         codes = [x["code"] for x in langs]
+        self.assertEqual(codes[0], "en_US")
         self.assertIn("pt_BR", codes)
         self.assertIn("en_US", codes)
         self.assertIn("es_ES", codes)
 
-        ref_pack = mgr.get_pack("pt_BR")
+        ref_pack = mgr.get_pack("en_US")
         ref_ui_keys = set(ref_pack.ui.keys())
         required_presets = {"hospital_traqueo", "hospital_geral", "casa"}
         required_home_screens = {"yesno", "urgente", "keyboard", "conversa"}
@@ -251,15 +253,23 @@ class TestHeadlessQMLAndController(unittest.TestCase):
                 self.assertTrue(len(engine.rootObjects()) > 0, f"QML failed to load: {warnings}")
                 self.assertEqual(warnings, [], f"QML warnings: {warnings}")
 
-                # Live language switching pt_BR -> en_US -> es_ES
-                ctrl.setLanguage("en_US")
+                # Default language is en_US, with live switching en_US -> pt_BR -> es_ES -> en_US
                 self.assertEqual(ctrl.language, "en_US")
                 self.assertEqual(ctrl.screenTitle, "MAIN MENU")
                 self.assertEqual(ctrl.ui["btn_calibrate"], "Calibrate")
 
+                ctrl.setLanguage("pt_BR")
+                self.assertEqual(ctrl.language, "pt_BR")
+                self.assertEqual(ctrl.screenTitle, "MENU PRINCIPAL")
+                self.assertEqual(ctrl.ui["btn_calibrate"], "Calibrar")
+
                 ctrl.setLanguage("es_ES")
                 self.assertEqual(ctrl.language, "es_ES")
                 self.assertEqual(ctrl.screenTitle, "MENÚ PRINCIPAL")
+
+                ctrl.setLanguage("en_US")
+                self.assertEqual(ctrl.language, "en_US")
+                self.assertEqual(ctrl.screenTitle, "MAIN MENU")
 
                 # Quick center & repeat last phrase
                 ctrl.startQuickCenterCalibration()

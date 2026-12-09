@@ -64,7 +64,7 @@ class TestModelDownloaderAndTTS(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             models_dir = Path(tmp) / "models"
             cache_dir = Path(tmp) / "cache"
-            tts = TTSEngine(models_dir, cache_dir, voice_name="beatriz")
+            tts = TTSEngine(models_dir, cache_dir, voice_name="beatriz", language="pt_BR")
             try:
                 self.assertTrue((cache_dir / "_tone_select.wav").exists())
                 self.assertTrue((cache_dir / "_tone_tick.wav").exists())
@@ -76,6 +76,12 @@ class TestModelDownloaderAndTTS(unittest.TestCase):
                 self.assertNotEqual(p_beatriz, p_rafael)
             finally:
                 tts.stop()
+
+            tts_default = TTSEngine(models_dir, cache_dir)
+            try:
+                self.assertEqual(tts_default.voice_name, "en_US-lessac-medium")
+            finally:
+                tts_default.stop()
 
     def test_canora_g2p_pinned_revision_and_rejects_tampered_module(self) -> None:
         g2p_asset = next(a for a in download_models.CANORA_BASE_ASSETS if a.rel_path == "canora/g2p_pt.py")

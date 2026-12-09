@@ -95,7 +95,7 @@ class AppController(QObject):
         # Settings
         self._language: str = DEFAULT_LOCALE
         self._patient_name: str = ""
-        self._voice_name: str = "beatriz"
+        self._voice_name: str = "en_US-lessac-medium"
         self._speech_speed: float = 1.0
         self._phrase_preset: str = "hospital_traqueo"
         self._control_mode: str = "halves"

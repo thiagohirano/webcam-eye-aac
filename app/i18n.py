@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 BUILTIN_LOCALES_DIR = Path(__file__).resolve().parent / "locales"
-DEFAULT_LOCALE = "pt_BR"
+DEFAULT_LOCALE = "en_US"
 
 
 @dataclass(frozen=True)
@@ -47,8 +47,8 @@ class LocaleManager:
     def _fallback_code(self) -> str:
         if DEFAULT_LOCALE in self._packs:
             return DEFAULT_LOCALE
-        if "en_US" in self._packs:
-            return "en_US"
+        if "pt_BR" in self._packs:
+            return "pt_BR"
         return next(iter(self._packs), DEFAULT_LOCALE)
 
     def reload(self) -> None:
@@ -100,7 +100,7 @@ class LocaleManager:
 
     def available_languages(self) -> list[dict[str, str]]:
         # Keep built-in primary order first, then any community locales alphabetically
-        preferred = ("pt_BR", "en_US", "es_ES")
+        preferred = ("en_US", "pt_BR", "es_ES")
         ordered: list[str] = [c for c in preferred if c in self._packs]
         ordered.extend(sorted(c for c in self._packs if c not in ordered))
         return [{"code": c, "name": self._packs[c].name} for c in ordered]
@@ -118,10 +118,10 @@ class LocaleManager:
 
     def t(self, key: str, **kwargs: Any) -> str:
         val = self.current.ui.get(key)
-        if val is None and "en_US" in self._packs:
-            val = self._packs["en_US"].ui.get(key)
         if val is None and DEFAULT_LOCALE in self._packs:
             val = self._packs[DEFAULT_LOCALE].ui.get(key)
+        if val is None and "pt_BR" in self._packs:
+            val = self._packs["pt_BR"].ui.get(key)
         if val is None:
             val = key
         if kwargs:
@@ -133,9 +133,9 @@ class LocaleManager:
 
     def ui_map(self) -> dict[str, str]:
         merged: dict[str, str] = {}
+        if "pt_BR" in self._packs:
+            merged.update(self._packs["pt_BR"].ui)
         if DEFAULT_LOCALE in self._packs:
             merged.update(self._packs[DEFAULT_LOCALE].ui)
-        if "en_US" in self._packs:
-            merged.update(self._packs["en_US"].ui)
         merged.update(self.current.ui)
         return merged

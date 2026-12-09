@@ -102,9 +102,9 @@ class TTSEngine:
         self,
         models_dir: Path,
         cache_dir: Path,
-        voice_name: str = "beatriz",
-        language: str = "pt_BR",
-        espeak_voice: str = "pt-br",
+        voice_name: str = "en_US-lessac-medium",
+        language: str = "en_US",
+        espeak_voice: str = "en-us",
         speech_speed: float = 1.0,
     ):
         self.models_dir = models_dir
@@ -114,7 +114,7 @@ class TTSEngine:
         self._canora_dir = models_dir / "canora"
         self._language = language
         self._espeak_voice = espeak_voice
-        self._voice_name = voice_name or "beatriz"
+        self._voice_name = voice_name or ("beatriz" if language == "pt_BR" else "en_US-lessac-medium")
         self._speed: float = max(0.70, min(1.40, float(speech_speed)))
         self._locale_voices: list[dict[str, str]] = []
 

@@ -151,14 +151,14 @@ def download_asset(
     if dest.exists() and dest.stat().st_size > 0 and not force:
         if asset.sha256 is None or sha256_file(dest) == asset.sha256:
             if not quiet:
-                print(f"[ok]   {asset.rel_path} (já existe)")
+                print(f"[ok]   {asset.rel_path} (already exists)")
             if progress_cb:
                 sz = dest.stat().st_size
                 progress_cb(asset.description, sz, sz, 1.0)
             return dest
 
     if not quiet:
-        print(f"[baixando] {asset.description} -> {dest}")
+        print(f"[downloading] {asset.description} -> {dest}")
     tmp = dest.with_suffix(dest.suffix + ".part")
     req = urllib.request.Request(asset.url, headers={"User-Agent": "olhar-aac-model-downloader/0.2"})
     try:
@@ -188,7 +188,7 @@ def download_asset(
             actual = sha256_file(tmp)
             if actual != asset.sha256:
                 tmp.unlink(missing_ok=True)
-                raise ValueError(f"Checksum inválido para {asset.rel_path}: esperado {asset.sha256}, obtido {actual}")
+                raise ValueError(f"Invalid checksum for {asset.rel_path}: expected {asset.sha256}, got {actual}")
 
         tmp.replace(dest)
         if progress_cb:
@@ -270,7 +270,7 @@ def download_language_bundle(
 def download_models(
     models_dir: Path,
     include_piper: bool = False,
-    lang: str = "pt_BR",
+    lang: str = "en_US",
     force: bool = False,
     progress_cb: Optional[ProgressCallback] = None,
     cancel_event: Optional[threading.Event] = None,
@@ -282,7 +282,7 @@ def download_models(
             for vid in vlist:
                 assets.extend(assets_for_voice(vid))
     else:
-        for vid in LANGUAGE_DEFAULT_VOICES.get(lang, LANGUAGE_DEFAULT_VOICES["pt_BR"]):
+        for vid in LANGUAGE_DEFAULT_VOICES.get(lang, LANGUAGE_DEFAULT_VOICES["en_US"]):
             assets.extend(assets_for_voice(vid))
     if include_piper:
         assets.extend(PIPER_ASSETS)
@@ -291,34 +291,34 @@ def download_models(
 
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Baixa os modelos offline necessários para o Olhar AAC (MediaPipe + Canora/Piper)."
+        description="Download the offline models required for Olhar AAC (MediaPipe + Piper/Canora)."
     )
     default_dir = Path(__file__).resolve().parent.parent / "models"
     parser.add_argument(
         "--models-dir",
         type=Path,
         default=default_dir,
-        help=f"Diretório de destino dos modelos (padrão: {default_dir})",
+        help=f"Target directory for downloaded models (default: {default_dir})",
     )
     parser.add_argument(
         "--lang",
-        default="pt_BR",
-        help="Idioma das vozes para baixar: pt_BR, en_US, es_ES ou all (padrão: pt_BR).",
+        default="en_US",
+        help="Language voice bundle to download: en_US, pt_BR, es_ES, or all (default: en_US).",
     )
     parser.add_argument(
         "--voice",
         default="",
-        help="Baixa uma voz específica (ex: beatriz, rafael, en_US-lessac-medium, es_ES-davefx-medium).",
+        help="Download a specific voice (e.g. en_US-lessac-medium, beatriz, rafael, es_ES-davefx-medium).",
     )
     parser.add_argument(
         "--with-piper",
         action="store_true",
-        help="Baixa também a voz reserva Piper pt_BR-faber-medium (~63 MB).",
+        help="Also download the fallback Piper pt_BR-faber-medium voice (~63 MB).",
     )
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Rebaixa todos os arquivos mesmo que já existam.",
+        help="Re-download all files even if they already exist.",
     )
     args = parser.parse_args(argv)
 
@@ -329,10 +329,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         else:
             download_models(args.models_dir, include_piper=args.with_piper, lang=args.lang, force=args.force)
     except Exception as exc:
-        print(f"[erro] Falha ao baixar modelos: {exc}", file=sys.stderr)
+        print(f"[error] Failed to download models: {exc}", file=sys.stderr)
         return 1
 
-    print("\nTudo pronto! Agora o Olhar AAC funciona 100% offline.")
+    print("\nAll set! Olhar AAC now runs 100% offline.")
     return 0
 
 

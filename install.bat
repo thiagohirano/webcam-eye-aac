@@ -5,7 +5,7 @@ set "DIR=%~dp0"
 cd /d "%DIR%"
 
 set "LANG_ARG=%~1"
-if "%LANG_ARG%"=="" set "LANG_ARG=pt_BR"
+if "%LANG_ARG%"=="" set "LANG_ARG=en_US"
 
 set "PY_CMD="
 for %%P in ("py -3.12" "py -3.11" "py -3.10" "python") do (
@@ -16,17 +16,17 @@ for %%P in ("py -3.12" "py -3.11" "py -3.10" "python") do (
 )
 
 if not defined PY_CMD (
-    echo [Erro] Python 3.10, 3.11 ou 3.12 nao encontrado.
-    echo Baixe em https://www.python.org/downloads/ (marque "Add python.exe to PATH"^) e execute install.bat novamente.
+    echo [Error] Python 3.10, 3.11, or 3.12 was not found.
+    echo Download it from https://www.python.org/downloads/ (check "Add python.exe to PATH"^) and run install.bat again.
     pause
     exit /b 1
 )
 
-echo ==^> [1/3] Criando ambiente virtual (.venv^) usando %PY_CMD%...
+echo ==^> [1/3] Creating virtual environment (.venv^) using %PY_CMD%...
 if not exist "%DIR%.venv\Scripts\python.exe" (
     %PY_CMD% -m venv "%DIR%.venv"
     if errorlevel 1 (
-        echo [Erro] Falha ao criar .venv.
+        echo [Error] Failed to create .venv.
         pause
         exit /b 1
     )
@@ -34,18 +34,18 @@ if not exist "%DIR%.venv\Scripts\python.exe" (
 
 set "VENV_PY=%DIR%.venv\Scripts\python.exe"
 
-echo ==^> [2/3] Instalando dependencias do Olhar AAC...
+echo ==^> [2/3] Installing Olhar AAC dependencies...
 "%VENV_PY%" -m pip install --upgrade pip
 "%VENV_PY%" -m pip install .
 if errorlevel 1 (
-    echo [Erro] Falha ao instalar dependencias.
+    echo [Error] Failed to install dependencies.
     pause
     exit /b 1
 )
 
-echo ==^> [3/3] Baixando modelos offline (idioma: %LANG_ARG%^)...
+echo ==^> [3/3] Downloading offline models (language: %LANG_ARG%^)...
 "%VENV_PY%" -m app.download_models --lang "%LANG_ARG%"
 
 echo.
-echo Instalacao concluida! Clique duas vezes em run.bat para abrir o Olhar AAC.
+echo Installation complete! Double-click run.bat to launch Olhar AAC.
 pause
