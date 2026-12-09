@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olhar-aac"
+version = "0.1.0"
+description = "Offline webcam eye-gaze AAC app created by Thiago Hirano to help a person with Guillain-Barré syndrome who can only move their eyes"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Thiago Hirano" },
+]
+requires-python = ">=3.10"
+keywords = ["aac", "caa", "accessibility", "eye-tracking", "assistive-technology", "offline", "tts", "portuguese", "guillain-barre"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Adaptive Technologies",
+]
+dependencies = [
+    "mediapipe>=0.10.14",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.18.0",
+    "opencv-python-headless>=4.10.0",
+    "piper-tts>=1.2.0",
+    "PySide6-Essentials>=6.7.0",
+    "sounddevice>=0.4.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/thiagohirano/webcam-eye-aac"
+Repository = "https://github.com/thiagohirano/webcam-eye-aac.git"
+Issues = "https://github.com/thiagohirano/webcam-eye-aac/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+olhar-aac = "app.main:main"
+olhar-download-models = "app.download_models:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["qml/*.qml", "locales/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
